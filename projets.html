@@ -304,15 +304,17 @@
                         <span class="font-semibold text-white">Architecture & Réalisations techniques :</span>
                         <ul class="list-disc list-inside space-y-1.5 text-slate-400 pl-1">
                             <li><strong class="text-slate-300">Architecture Médaillon (Bronze ➔ Silver ➔ Gold)
-                                    :</strong> Pipeline de données complet avec ingestion <code
+                                    :</strong> Pipeline ETL idempotent avec ingestion <code
                                     class="text-slate-300">Bronze</code> (dumps bruts compressés Gzip), nettoyage <code
                                     class="text-slate-300">Silver</code> (résolution d'équipes et podiums avec ex æquo),
-                                et génération <code class="text-slate-300">Gold</code> de fiches joueurs ultra-légères
-                                (~20 Ko chargées à la demande) et d'un annuaire global (~3 Mo).</li>
-                            <li><strong class="text-slate-300">Optimisation d'empreinte majeure :</strong> Réduction
-                                drastique de l'empreinte web passée de <strong class="text-white">2,7 Go en v1 à moins
-                                    de 250 Mo</strong> grâce au partitionnement statique, permettant un chargement
-                                instantané et un coût d'infrastructure nul (0 €).</li>
+                                et agrégation <code class="text-slate-300">Gold</code> de 2 800+ fiches joueurs (~38 Ko
+                                en médiane) et d'un annuaire global (~700 Ko).</li>
+                            <li><strong class="text-slate-300">Architecture sans serveur &amp; chargement à la demande
+                                    :</strong> Partitionnement statique de la couche <code
+                                    class="text-slate-300">Gold</code> indexant <strong class="text-white">460+ tournois
+                                    (116 000+ matchs)</strong> et servant chaque fiche JSON à la demande (compressée à
+                                la volée par le CDN Cloudflare), sans base de données et à coût d'infrastructure nul
+                                (0 €).</li>
                             <li><strong class="text-slate-300">Enrichissement des confrontations & Face-à-Face
                                     :</strong> Croisement des matchs avec l'API Tablesoccer (1800+ classements officiels
                                 FFBF) et moteur de recherche direct permettant d'isoler l'historique et les statistiques
